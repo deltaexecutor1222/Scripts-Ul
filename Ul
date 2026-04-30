@@ -1,0 +1,109 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ScriptsUI_Note9S"
+ScreenGui.Parent = game:GetService("CoreGui")
+ScreenGui.ResetOnSpawn = false
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0.83, 0, 0.62, 0)           -- Tamaño ideal para Redmi Note 9S
+Main.Position = UDim2.new(0.085, 0, 0.19, 0)
+Main.BackgroundColor3 = Color3.fromRGB(10, 10, 15)
+Main.BorderSizePixel = 0
+Main.Parent = ScreenGui
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 16)
+
+-- TÍTULO EXACTO
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 65)
+Title.BackgroundTransparency = 1
+Title.Text = "Scripts UI"
+Title.TextColor3 = Color3.fromRGB(0, 255, 100)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+Title.Parent = Main
+
+-- Drag con dedo (funciona bien en móvil)
+local dragging = false
+local dragStart, startPos
+
+Title.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = Main.Position
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging then
+        local delta = input.Position - dragStart
+        Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+game:GetService("UserInputService").InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch then dragging = false end
+end)
+
+-- Botón Cerrar
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.new(0, 50, 0, 50)
+Close.Position = UDim2.new(1, -58, 0, 8)
+Close.BackgroundColor3 = Color3.fromRGB(190, 30, 30)
+Close.Text = "✕"
+Close.TextColor3 = Color3.new(1,1,1)
+Close.TextScaled = true
+Close.Font = Enum.Font.GothamBold
+Close.Parent = Main
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 12)
+
+Close.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Función para botones grandes
+local function AddButton(text, yOffset, callback)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -30, 0, 58)
+    Btn.Position = UDim2.new(0, 15, 0, yOffset)
+    Btn.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+    Btn.Text = text
+    Btn.TextColor3 = Color3.new(1,1,1)
+    Btn.TextScaled = true
+    Btn.Font = Enum.Font.GothamSemibold
+    Btn.Parent = Main
+    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 12)
+    Btn.MouseButton1Click:Connect(callback)
+end
+
+-- Botones para PUBG + Fly V3 + Reborn
+AddButton("🔫 ESP Players", 80, function()
+    print("ESP Activado")
+end)
+
+AddButton("🎯 Aimbot", 145, function()
+    print("Aimbot Activado")
+end)
+
+AddButton("🔄 No Recoil", 210, function()
+    print("No Recoil Activado")
+end)
+
+AddButton("⚡ Speed Hack", 275, function()
+    pcall(function() game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 30 end)
+end)
+
+AddButton("🦅 Fly V3", 340, function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()
+end)
+
+AddButton("🔥 XxRebornExcutorxX", 405, function()
+    -- Aquí se carga el raw del XxRebornExcutorxX
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-XxRebornExcutorxX-209434"))()
+end)
+
+AddButton("♾️ Infinite Ammo", 470, function()
+    print("Infinite Ammo Activado")
+end)
+
+print("✅ Scripts UI cargada | Fly V3 + XxRebornExcutorxX | Redmi Note 9S")
